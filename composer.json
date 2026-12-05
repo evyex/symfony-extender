@@ -5,21 +5,21 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
-        "symfony/validator": "^8.1",
-        "symfony/http-kernel": "^8.1",
-        "symfony/dependency-injection": "^8.1",
+        "symfony/validator": "8.1.*",
+        "symfony/http-kernel": "8.1.*",
+        "symfony/dependency-injection": "8.1.*",
         "doctrine/orm": "^3.5.4",
-        "symfony/serializer": "^8.1",
-        "symfony/expression-language": "^8.1",
-        "symfony/property-access": "^8.1",
-        "symfony/security-core": "^8.1",
-        "symfony/security-http": "^8.1",
-        "symfony/config": "^8.1",
-        "symfony/property-info": "^8.1",
-        "symfony/http-foundation": "^8.1",
-        "symfony/cache": "^8.1",
-        "symfony/process": "^8.1",
-        "symfony/routing": "^8.1"
+        "symfony/serializer": "8.1.*",
+        "symfony/expression-language": "8.1.*",
+        "symfony/property-access": "8.1.*",
+        "symfony/security-core": "8.1.*",
+        "symfony/security-http": "8.1.*",
+        "symfony/config": "8.1.*",
+        "symfony/property-info": "8.1.*",
+        "symfony/http-foundation": "8.1.*",
+        "symfony/cache": "8.1.*",
+        "symfony/process": "8.1.*",
+        "symfony/routing": "8.1.*"
     },
     "autoload": {
         "psr-4": {
@@ -41,8 +41,8 @@
         "phpunit/phpunit": ">=12.5.8|^13.0",
         "phpstan/phpstan": "^2.1",
         "friendsofphp/php-cs-fixer": "^3.92",
-        "symfony/framework-bundle": "^8.1",
-        "symfony/security-bundle": "^8.1",
+        "symfony/framework-bundle": "8.1.*",
+        "symfony/security-bundle": "8.1.*",
         "doctrine/doctrine-bundle": "^3.1"
     }
 }
