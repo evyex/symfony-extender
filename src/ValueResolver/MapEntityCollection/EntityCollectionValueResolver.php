@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Evyex\SymfonyExtender\ValueResolver\MapEntityCollection;
 
+use Composer\InstalledVersions;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\Pagination\Paginator;
@@ -138,13 +139,24 @@ class EntityCollectionValueResolver implements ValueResolverInterface
         }
 
         if (!$queryBuilder->getDQLPart('orderBy')) {
+            $useSortDirection = version_compare(
+                InstalledVersions::getVersion('doctrine/orm') ?? '0',
+                '3.7.0',
+                '>='
+            );
+
             foreach ($attribute->getDefaultOrdering() as $property => $direction) {
                 $queryBuilder->addOrderBy(
                     $this->getQueryProperty(
                         $attribute->getNameConverter()
                             ? $attribute->getNameConverter()->denormalize($property) : $property
                     ),
-                    $direction
+                    $useSortDirection
+                        ? match ($direction) {
+                            MapEntityCollection::ORDERING_ASC => \SortDirection::Ascending,
+                            MapEntityCollection::ORDERING_DESC => \SortDirection::Descending,
+                        }
+                    : $direction
                 );
             }
         }
