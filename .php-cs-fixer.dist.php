@@ -6,7 +6,7 @@ use PhpCsFixer\Config;
 use PhpCsFixer\Finder;
 use PhpCsFixer\Runner\Parallel\ParallelConfigFactory;
 
-return (new Config())
+$config = new Config()
     ->setParallelConfig(ParallelConfigFactory::detect()) // @TODO 4.0 no need to call this manually
     ->setRiskyAllowed(false)
     ->setRules([
@@ -20,3 +20,9 @@ return (new Config())
         (new Finder())->in(__DIR__ . '/src')->in(__DIR__ . '/tests')
     )
 ;
+
+if (PHP_VERSION_ID >= 80600 && $config instanceof Config) {
+    $config->setUnsupportedPhpVersionAllowed(true);
+}
+
+return $config;
