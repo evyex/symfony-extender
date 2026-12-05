@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Evyex\SymfonyExtender\Tests;
 
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
+use Doctrine\ORM\Configuration;
 use Evyex\SymfonyExtender\SymfonyExtenderBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
@@ -59,6 +60,8 @@ class TestKernel extends Kernel
                         ],
                         'orm' => [
                             'auto_mapping' => false,
+                            'enable_native_lazy_objects' => \PHP_VERSION_ID >= 80400
+                                && method_exists(Configuration::class, 'enableNativeLazyObjects'),
                         ],
                     ]
                 );
