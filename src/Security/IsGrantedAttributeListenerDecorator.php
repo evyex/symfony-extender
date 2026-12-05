@@ -14,6 +14,9 @@ final class IsGrantedAttributeListenerDecorator extends IsGrantedAttributeListen
     public static function getSubscribedEvents(): array
     {
         // after RequestPayloadValueResolver, which maps the payloads at priority -10100 since Symfony 8.1
-        return [KernelEvents::CONTROLLER_ARGUMENTS => ['onKernelControllerArguments', -10200]];
+        return [KernelEvents::CONTROLLER_ARGUMENTS => [
+            'method' => 'onKernelControllerArguments',
+            'priority' => -10200,
+        ]];
     }
 }
