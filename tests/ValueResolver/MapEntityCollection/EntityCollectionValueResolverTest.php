@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Evyex\SymfonyExtender\Tests\ValueResolver\MapEntityCollection;
 
+use Composer\InstalledVersions;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\Query;
@@ -306,7 +307,12 @@ class EntityCollectionValueResolverTest extends TestCase
             ->getMock()
         ;
         $queryBuilder->expects($this->once())->method('getDQLPart')->with('orderBy')->willReturn([]);
-        $queryBuilder->expects($this->once())->method('addOrderBy')->with('ecr.createdAt', 'DESC')->willReturnSelf();
+        $queryBuilder->expects($this->once())->method('addOrderBy')->with(
+            'ecr.createdAt',
+            version_compare(InstalledVersions::getVersion('doctrine/orm') ?? '0', '3.7.0', '>=')
+                ? \SortDirection::Descending
+                : 'DESC'
+        )->willReturnSelf();
         $queryBuilder->method('getQuery')->willReturn($query);
 
         $registry = $this->createMock(ManagerRegistry::class);
