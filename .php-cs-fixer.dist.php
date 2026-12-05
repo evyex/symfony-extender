@@ -22,3 +22,5 @@ $config = new Config()
 if (PHP_VERSION_ID >= 80600 && $config instanceof Config) {
     $config->setUnsupportedPhpVersionAllowed(true);
 }
+
+return $config;
